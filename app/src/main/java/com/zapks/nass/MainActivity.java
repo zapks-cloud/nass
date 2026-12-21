@@ -102,6 +102,12 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(MainActivity.this, HistoryActivity.class));
             }
         });
+        findViewById(R.id.nav_settings).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+            }
+        });
         findViewById(R.id.nav_language).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

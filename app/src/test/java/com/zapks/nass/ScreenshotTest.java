@@ -114,6 +114,7 @@ public class ScreenshotTest {
             capture("result", ResultActivity.class, textIntent(), tag);
             capture("history", HistoryActivity.class, new android.content.Intent(), tag);
             capture("language", LanguageActivity.class, new android.content.Intent(), tag);
+            capture("settings", SettingsActivity.class, new android.content.Intent(), tag);
         }
         RuntimeEnvironment.setQualifiers("w360dp-h740dp-xhdpi");
         scaled(1.3f);
@@ -123,6 +124,7 @@ public class ScreenshotTest {
         capture("result", ResultActivity.class, textIntent(), "360dp-font130");
         capture("history", HistoryActivity.class, new android.content.Intent(), "360dp-font130");
         capture("language", LanguageActivity.class, new android.content.Intent(), "360dp-font130");
+        capture("settings", SettingsActivity.class, new android.content.Intent(), "360dp-font130");
 
         RuntimeEnvironment.setQualifiers("w411dp-h867dp-night-xxhdpi");
         capture("camera", CameraActivity.class, new android.content.Intent(), "411dp-dark");
@@ -131,6 +133,7 @@ public class ScreenshotTest {
         capture("result", ResultActivity.class, textIntent(), "411dp-dark");
         capture("history", HistoryActivity.class, new android.content.Intent(), "411dp-dark");
         capture("language", LanguageActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("settings", SettingsActivity.class, new android.content.Intent(), "411dp-dark");
     }
 
     private android.content.Intent imageIntent() throws Exception {
