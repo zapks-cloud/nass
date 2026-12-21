@@ -51,6 +51,49 @@ public final class TessDataInstaller {
         return dir;
     }
 
+    /** True when the English model has been imported by the user. */
+    public static boolean hasEnglish(Context context) {
+        File file = new File(new File(context.getApplicationContext().getFilesDir(), "tessdata"), "eng.traineddata");
+        return file.isFile() && file.length() > 1_000_000L;
+    }
+
+    /** Copies a user-picked eng.traineddata into the app's tessdata directory. */
+    public static void installEnglish(Context context, InputStream in) throws IOException {
+        if (in == null) {
+            throw new IOException("empty stream");
+        }
+        File dir = new File(context.getApplicationContext().getFilesDir(), "tessdata");
+        if (!dir.isDirectory() && !dir.mkdirs()) {
+            throw new IOException("tessdata directory could not be created");
+        }
+        File target = new File(dir, "eng.traineddata");
+        File temp = new File(dir, "eng.traineddata.part");
+        OutputStream out = new FileOutputStream(temp);
+        long total = 0;
+        try {
+            byte[] buffer = new byte[64 * 1024];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+                total += read;
+            }
+            out.flush();
+        } finally {
+            closeQuietly(in);
+            closeQuietly(out);
+        }
+        if (total < 1_000_000L) {
+            temp.delete();
+            throw new IOException("file is not an English model");
+        }
+        if (target.exists() && !target.delete()) {
+            throw new IOException("stale English model could not be replaced");
+        }
+        if (!temp.renameTo(target)) {
+            throw new IOException("English model could not be installed");
+        }
+    }
+
     private static void copy(Context context, String assetName, File target) throws IOException {
         File temp = new File(target.getParentFile(), target.getName() + ".part");
         InputStream in = null;

@@ -13,7 +13,7 @@
         android:paddingStart="@dimen/screen_padding"
         android:paddingTop="20dp"
         android:paddingEnd="@dimen/screen_padding"
-        android:paddingBottom="@dimen/gap_2xl">
+        android:paddingBottom="92dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -262,7 +262,6 @@
                     android:id="@+id/link_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:text="@string/section_all"
                     android:textColor="@color/accent"
                     android:textSize="@dimen/text_label" />
@@ -530,6 +529,7 @@
 
         <TextView
             android:id="@+id/nav_settings"
+            android:visibility="gone"
             android:alpha="0.4"
             android:layout_width="0dp"
             android:layout_height="match_parent"

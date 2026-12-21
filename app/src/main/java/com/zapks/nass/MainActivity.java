@@ -87,7 +87,25 @@ public class MainActivity extends Activity {
         findViewById(R.id.lang_chip).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseLanguage();
+                startActivity(new Intent(MainActivity.this, LanguageActivity.class));
+            }
+        });
+        findViewById(R.id.link_all).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, HistoryActivity.class));
+            }
+        });
+        findViewById(R.id.nav_history).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, HistoryActivity.class));
+            }
+        });
+        findViewById(R.id.nav_language).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, LanguageActivity.class));
             }
         });
         pickButton.setOnClickListener(new View.OnClickListener() {
@@ -121,6 +139,13 @@ public class MainActivity extends Activity {
                 showResult(saved);
             }
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshStats();
+        refreshLanguageChip();
     }
 
     @Override
@@ -192,42 +217,31 @@ public class MainActivity extends Activity {
         return getString(R.string.lang_ar);
     }
 
-    private void chooseLanguage() {
-        final String[] codes = {OcrEngine.LANG_ARABIC, OcrEngine.LANG_ENGLISH, OcrEngine.LANG_BOTH};
-        String[] labels = {getString(R.string.lang_ar), getString(R.string.lang_en), getString(R.string.lang_both)};
-        String current = currentLanguage();
-        int checked = 0;
-        for (int i = 0; i < codes.length; i++) {
-            if (codes[i].equals(current)) {
-                checked = i;
-            }
-        }
-        new android.app.AlertDialog.Builder(this)
-                .setTitle(R.string.lang_title)
-                .setSingleChoiceItems(labels, checked, new android.content.DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(android.content.DialogInterface dialog, int which) {
-                        getSharedPreferences(PREFS, MODE_PRIVATE).edit()
-                                .putString(PREFS_LANG, codes[which]).apply();
-                        refreshLanguageChip();
-                        dialog.dismiss();
-                    }
-                })
-                .show();
-    }
-
     private String currentLanguage() {
         return getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREFS_LANG, OcrEngine.LANG_ARABIC);
     }
 
     private void refreshStats() {
-        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        statScans.setText(String.format(Locale.US, "%d", prefs.getInt("scans", 0)));
-        statWords.setText(String.format(Locale.US, "%d", prefs.getInt("words", 0)));
         statNetwork.setText(String.format(Locale.US, "%d", 0));
-        if (prefs.getInt("scans", 0) > 0) {
-            Ui.hide(emptyCard);
-        }
+        worker.execute(new Runnable() {
+            @Override
+            public void run() {
+                final int scans = com.zapks.nass.data.NassDatabase.get(MainActivity.this).scans().count();
+                final int words = com.zapks.nass.data.NassDatabase.get(MainActivity.this).scans().totalWords();
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        statScans.setText(String.format(Locale.US, "%d", scans));
+                        statWords.setText(String.format(Locale.US, "%d", words));
+                        if (scans > 0) {
+                            Ui.hide(emptyCard);
+                        } else {
+                            Ui.show(emptyCard);
+                        }
+                    }
+                });
+            }
+        });
     }
 
     private void pickImage() {

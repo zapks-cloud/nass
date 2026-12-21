@@ -12,9 +12,14 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.zapks.nass.data.NassDatabase;
+import com.zapks.nass.data.ScanRecord;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Result screen: editable text with copy, share and save as a text file. */
 public class ResultActivity extends Activity {
@@ -22,6 +27,7 @@ public class ResultActivity extends Activity {
     public static final String EXTRA_TEXT = "text";
 
     private EditText text;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +43,20 @@ public class ResultActivity extends Activity {
         }
         TextView counter = findViewById(R.id.result_count);
         counter.setText(String.format(Locale.US, "%d", incoming == null ? 0 : incoming.length()));
+
+        if (incoming != null && !incoming.isEmpty()) {
+            final String stored = incoming;
+            final int words = TextNormalizer.countWords(stored);
+            worker.execute(new Runnable() {
+                @Override
+                public void run() {
+                    NassDatabase.get(ResultActivity.this).scans().insert(
+                            new ScanRecord(System.currentTimeMillis(), stored, words,
+                                    getSharedPreferences("nass_stats", MODE_PRIVATE)
+                                            .getString("lang", OcrEngine.LANG_ARABIC)));
+                }
+            });
+        }
 
         findViewById(R.id.result_back).setOnClickListener(new View.OnClickListener() {
             @Override

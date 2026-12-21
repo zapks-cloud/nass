@@ -64,5 +64,17 @@
     <string name="result_edit_hint">يمكنك تعديل النص قبل النسخ أو الحفظ</string>
     <string name="prep_cancel">إلغاء</string>
     <string name="prep_cancelled">أُلغيت العملية</string>
+    <string name="history_title">السجل</string>
+    <string name="history_search">ابحث في النصوص</string>
+    <string name="history_empty">لا نتائج بعد. كل استخراج يُحفظ هنا تلقائياً.</string>
+    <string name="history_delete">حذف</string>
+    <string name="lang_selected">●</string>
+    <string name="lang_not_selected">○</string>
+    <string name="lang_needs_model">ملف الإنجليزية غير موجود بعد.</string>
+    <string name="lang_english_missing">الإنجليزية تحتاج ملف eng.traineddata (نحو 15 م.ب). نزّله على حاسوبك من مستودع tessdata_best على GitHub ثم استورده من هنا.</string>
+    <string name="lang_english_ready">ملف الإنجليزية مثبّت وجاهز.</string>
+    <string name="lang_import">استيراد ملف اللغة</string>
+    <string name="lang_imported">تم استيراد ملف الإنجليزية.</string>
+    <string name="lang_import_failed">تعذّر استيراد الملف. تأكد أنه eng.traineddata.</string>
     <string name="footer">نصّ · الإصدار %1$s · بلا إنترنت</string>
 </resources>

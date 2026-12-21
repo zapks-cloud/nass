@@ -101,6 +101,56 @@ public class ScreenshotTest {
         renderExisting("result-411dp-dark", start(ResultActivity.class, intent), false);
     }
 
+    /** Every new screen at the three widths, at 1.3x font, and in dark mode. */
+    @Test
+    public void allScreensAllSizes() throws Exception {
+        String[] sizes = {"w320dp-h640dp-xhdpi", "w360dp-h740dp-xhdpi", "w411dp-h867dp-xxhdpi"};
+        for (String qualifiers : sizes) {
+            RuntimeEnvironment.setQualifiers(qualifiers);
+            String tag = qualifiers.substring(0, qualifiers.indexOf('-'));
+            capture("camera", CameraActivity.class, new android.content.Intent(), tag);
+            capture("crop", CropActivity.class, imageIntent(), tag);
+            capture("preprocess", PreprocessActivity.class, imageIntent(), tag);
+            capture("result", ResultActivity.class, textIntent(), tag);
+            capture("history", HistoryActivity.class, new android.content.Intent(), tag);
+            capture("language", LanguageActivity.class, new android.content.Intent(), tag);
+        }
+        RuntimeEnvironment.setQualifiers("w360dp-h740dp-xhdpi");
+        scaled(1.3f);
+        capture("camera", CameraActivity.class, new android.content.Intent(), "360dp-font130");
+        capture("crop", CropActivity.class, imageIntent(), "360dp-font130");
+        capture("preprocess", PreprocessActivity.class, imageIntent(), "360dp-font130");
+        capture("result", ResultActivity.class, textIntent(), "360dp-font130");
+        capture("history", HistoryActivity.class, new android.content.Intent(), "360dp-font130");
+        capture("language", LanguageActivity.class, new android.content.Intent(), "360dp-font130");
+
+        RuntimeEnvironment.setQualifiers("w411dp-h867dp-night-xxhdpi");
+        capture("camera", CameraActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("crop", CropActivity.class, imageIntent(), "411dp-dark");
+        capture("preprocess", PreprocessActivity.class, imageIntent(), "411dp-dark");
+        capture("result", ResultActivity.class, textIntent(), "411dp-dark");
+        capture("history", HistoryActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("language", LanguageActivity.class, new android.content.Intent(), "411dp-dark");
+    }
+
+    private android.content.Intent imageIntent() throws Exception {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(CropActivity.EXTRA_PATH, sampleImage().getAbsolutePath());
+        return intent;
+    }
+
+    private android.content.Intent textIntent() {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(ResultActivity.EXTRA_TEXT,
+                "هذا اختبار لاستخراج النص العربي من صورة.\nالتطبيق يعمل بلا إنترنت على الجهاز.\nرقم الطلب: 4821");
+        return intent;
+    }
+
+    private void capture(String name, Class<? extends Activity> screen,
+                         android.content.Intent intent, String tag) throws Exception {
+        renderExisting(name + "-" + tag, Robolectric.buildActivity(screen, intent).setup().get(), false);
+    }
+
     private void renderExisting(String name, Activity activity, boolean scrollToEnd) throws Exception {
         View root = activity.getWindow().getDecorView();
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();
