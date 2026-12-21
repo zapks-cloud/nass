@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.Nass" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/ink</item>
-        <item name="android:statusBarColor">@color/ink</item>
-        <item name="android:navigationBarColor">@color/ink</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Nass" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:statusBarColor">@color/bg_gradient_start</item>
+        <item name="android:navigationBarColor">@color/bg_gradient_end</item>
         <item name="android:colorAccent">@color/accent</item>
-        <item name="android:colorPrimary">@color/ink</item>
-        <item name="android:colorPrimaryDark">@color/ink</item>
-        <item name="android:textColorPrimary">@color/paper</item>
-        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:colorPrimary">@color/accent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:textColorHighlight">@color/accent_soft</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
 
     <style name="Theme.Nass.Splash" parent="Theme.Nass">
-        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
     </style>
 </resources>

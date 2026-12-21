@@ -3,32 +3,36 @@
     <string name="app_name">نصّ</string>
     <string name="splash_tagline">استخراج النص من الصور</string>
     <string name="splash_note">يعمل بلا إنترنت</string>
-
-    <string name="main_title">نصّ</string>
-    <string name="main_sub">استخراج النص العربي من الصور</string>
-    <string name="chip_offline">بلا إنترنت</string>
-
-    <string name="hero_title">اختر صورة من المعرض</string>
-    <string name="hero_body">تُقرأ الصورة على جهازك فقط، ولا تُرفع إلى أي خادم.</string>
-    <string name="btn_pick">اختيار صورة من المعرض</string>
-
+    <string name="home_title">نصّ</string>
+    <string name="home_sub">استخراج النص من الصور</string>
+    <string name="hero_title">صورة جديدة</string>
+    <string name="hero_body">التقط أو اختر صورة، وسيُقرأ نصها\nعلى جهازك في ثوانٍ.</string>
+    <string name="btn_camera">الكاميرا</string>
+    <string name="btn_gallery">من المعرض</string>
+    <string name="stat_scans">عملية استخراج</string>
+    <string name="stat_words">كلمة مقروءة</string>
+    <string name="stat_network">طلب شبكة</string>
+    <string name="section_recent">الأخيرة</string>
+    <string name="section_all">عرض الكل</string>
+    <string name="empty_title">لا عمليات بعد</string>
+    <string name="empty_body">أول صورة تستخرجها ستظهر هنا.</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_language">اللغة</string>
+    <string name="nav_settings">الإعدادات</string>
     <string name="status_preparing">تحضير المحرك…</string>
-    <string name="status_preparing_detail">أول تشغيل فقط: نسخ ملفات اللغة إلى ذاكرة التطبيق.</string>
+    <string name="status_preparing_detail">أول تشغيل فقط: نسخ ملف اللغة إلى ذاكرة التطبيق.</string>
     <string name="status_reading">جارٍ استخراج النص…</string>
     <string name="status_reading_detail">قد يستغرق بضع ثوانٍ حسب حجم الصورة.</string>
-
     <string name="result_title">النص المستخرج</string>
     <string name="result_counter">%1$d حرفاً · %2$d كلمة</string>
-    <string name="result_note">حدّد النص لتنسخه. النسخ والمشاركة والسجل في التحديث القادم.</string>
-
+    <string name="result_note">حدّد النص لتنسخه. شاشة النتيجة الكاملة في الخطوة القادمة.</string>
     <string name="error_title">تعذّر إتمام العملية</string>
     <string name="error_generic">حدث خطأ أثناء استخراج النص.</string>
     <string name="error_no_text">لم يُعثر على نص واضح في الصورة. جرّب صورة أوضح أو أقرب للورق.</string>
     <string name="error_decode">تعذّر فتح الصورة. جرّب صورة أخرى.</string>
     <string name="error_picker">لا يوجد تطبيق لاختيار الصور على هذا الجهاز.</string>
     <string name="btn_retry">محاولة أخرى</string>
-
-    <string name="privacy_title">خصوصيتك محفوظة</string>
-    <string name="privacy_body">التطبيق لا يطلب صلاحية الإنترنت: لا صور ولا نصوص تغادر جهازك.</string>
-    <string name="footer">نصّ · الإصدار %1$s</string>
+    <string name="soon">هذه الشاشة قيد البناء.</string>
+    <string name="footer">نصّ · الإصدار %1$s · بلا إنترنت</string>
 </resources>

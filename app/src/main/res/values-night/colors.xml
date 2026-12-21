@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_gradient_start">#0B0B14</color>
+    <color name="bg_gradient_mid">#12121E</color>
+    <color name="bg_gradient_end">#0E1A18</color>
+    <color name="surface">#EB1A1A28</color>
+    <color name="surface_strong">#1F1F2E</color>
+    <color name="surface_soft">#232338</color>
+    <color name="accent">#8B8BF0</color>
+    <color name="on_accent">#12121E</color>
+    <color name="accent_gradient_end">#B3A6FF</color>
+    <color name="accent_soft">#26264A</color>
+    <color name="text_primary">#F2F2F7</color>
+    <color name="text_secondary">#A9A9C2</color>
+    <color name="text_tertiary">#7E7E99</color>
+    <color name="danger">#FF8A9B</color>
+    <color name="danger_soft">#331A20</color>
+    <color name="stroke">#2A2A3D</color>
+    <color name="thumb_start">#232338</color>
+    <color name="thumb_end">#1B2E2A</color>
+</resources>

@@ -1,5 +1,6 @@
 package com.zapks.nass;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,8 +11,10 @@ import android.view.animation.DecelerateInterpolator;
 
 /**
  * First screen: brand mark, app name and a single promise line.
+ * A splash is a product requirement here, so the Android 12 guidance is overridden on purpose.
  * Advances to {@link MainActivity} once the short reveal finishes.
  */
+@SuppressLint("CustomSplashScreen")
 public class SplashActivity extends Activity {
 
     private static final long HOLD_MS = 1150L;

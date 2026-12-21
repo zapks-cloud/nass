@@ -2,6 +2,7 @@ package com.zapks.nass;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -12,37 +13,44 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Phase one: pick a picture from the gallery, read its Arabic text on the device,
- * show the text here so it can be inspected and copied.
+ * Home screen: one primary action, live counters, the last extraction.
+ * Phase one wires the gallery path; the camera and the other tabs are still to come.
  */
 public class MainActivity extends Activity {
 
     private static final int REQUEST_PICK = 1001;
     private static final int OCR_MAX_SIDE = 2200;
     private static final int THUMB_PX = 160;
+    private static final String PREFS = "nass_stats";
     private static final String STATE_RESULT = "state_result";
-    private static final String STATE_THUMB = "state_thumb";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private TextView pickButton;
+    private TextView cameraButton;
     private TextView statusText;
+    private TextView statusDetail;
     private ProgressBar statusProgress;
     private View statusCard;
     private View resultCard;
     private View errorCard;
+    private View emptyCard;
     private TextView resultText;
     private TextView resultCounter;
-    private TextView statusDetail;
     private TextView errorText;
+    private TextView statScans;
+    private TextView statWords;
+    private TextView statNetwork;
     private ImageView resultThumb;
 
     @Override
@@ -50,9 +58,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setContentView(R.layout.activity_main);
-        Ui.applyFonts(this, findViewById(R.id.main_root));
+        Ui.applyFonts(this, findViewById(android.R.id.content));
 
         pickButton = findViewById(R.id.btn_pick);
+        cameraButton = findViewById(R.id.btn_camera);
         statusCard = findViewById(R.id.status_card);
         statusText = findViewById(R.id.status_text);
         statusDetail = findViewById(R.id.status_detail);
@@ -62,12 +71,22 @@ public class MainActivity extends Activity {
         resultCounter = findViewById(R.id.result_counter);
         errorCard = findViewById(R.id.error_card);
         errorText = findViewById(R.id.error_text);
+        emptyCard = findViewById(R.id.empty_card);
         resultThumb = findViewById(R.id.result_thumb);
+        statScans = findViewById(R.id.stat_scans);
+        statWords = findViewById(R.id.stat_words);
+        statNetwork = findViewById(R.id.stat_network);
 
         pickButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 pickImage();
+            }
+        });
+        cameraButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                comingSoon();
             }
         });
         findViewById(R.id.btn_retry).setOnClickListener(new View.OnClickListener() {
@@ -76,6 +95,10 @@ public class MainActivity extends Activity {
                 pickImage();
             }
         });
+        comingSoonOn(R.id.nav_history);
+        comingSoonOn(R.id.nav_language);
+        comingSoonOn(R.id.nav_settings);
+        comingSoonOn(R.id.link_all);
 
         TextView footer = findViewById(R.id.footer);
         try {
@@ -85,15 +108,38 @@ public class MainActivity extends Activity {
             footer.setText(R.string.app_name);
         }
 
+        refreshStats();
         if (savedInstanceState != null) {
             String saved = savedInstanceState.getString(STATE_RESULT);
-            String thumb = savedInstanceState.getString(STATE_THUMB);
             if (saved != null && !saved.isEmpty()) {
                 showResult(saved);
-                if (thumb != null) {
-                    setThumbnail(Uri.parse(thumb));
-                }
             }
+        }
+    }
+
+    private void comingSoonOn(int id) {
+        View view = findViewById(id);
+        if (view != null) {
+            view.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    comingSoon();
+                }
+            });
+        }
+    }
+
+    private void comingSoon() {
+        Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT).show();
+    }
+
+    private void refreshStats() {
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        statScans.setText(String.format(Locale.US, "%d", prefs.getInt("scans", 0)));
+        statWords.setText(String.format(Locale.US, "%d", prefs.getInt("words", 0)));
+        statNetwork.setText(String.format(Locale.US, "%d", 0));
+        if (prefs.getInt("scans", 0) > 0) {
+            Ui.hide(emptyCard);
         }
     }
 
@@ -122,10 +168,9 @@ public class MainActivity extends Activity {
             return;
         }
         Uri uri = data.getData();
-        if (uri == null) {
-            return;
+        if (uri != null) {
+            startExtraction(uri);
         }
-        startExtraction(uri);
     }
 
     private void startExtraction(final Uri uri) {
@@ -187,6 +232,13 @@ public class MainActivity extends Activity {
             showError(getString(R.string.error_no_text));
             return;
         }
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        int words = TextNormalizer.countWords(text);
+        prefs.edit()
+                .putInt("scans", prefs.getInt("scans", 0) + 1)
+                .putInt("words", prefs.getInt("words", 0) + words)
+                .apply();
+        refreshStats();
         showResult(text);
     }
 

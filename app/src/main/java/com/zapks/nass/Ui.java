@@ -6,11 +6,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-/** Shared UI helpers: one typeface family for the whole app, Latin digits everywhere. */
+/** Shared UI helpers: Tajawal for the whole app, Latin digits everywhere. */
 public final class Ui {
 
     private static Typeface regular;
-    private static Typeface semibold;
+    private static Typeface bold;
 
     private Ui() {
     }
@@ -18,25 +18,25 @@ public final class Ui {
     public static Typeface regular(Context context) {
         if (regular == null) {
             regular = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/IBMPlexSansArabic-Regular.ttf");
+                    "fonts/Tajawal-Regular.ttf");
         }
         return regular;
     }
 
-    public static Typeface semibold(Context context) {
-        if (semibold == null) {
-            semibold = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/IBMPlexSansArabic-SemiBold.ttf");
+    public static Typeface bold(Context context) {
+        if (bold == null) {
+            bold = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
+                    "fonts/Tajawal-Bold.ttf");
         }
-        return semibold;
+        return bold;
     }
 
-    /** Walks the view tree and applies the app typeface. Views tagged "sb" get the semibold cut. */
+    /** Walks the view tree and applies the app typeface. Views tagged "sb" get the bold cut. */
     public static void applyFonts(Context context, View root) {
         if (root instanceof TextView) {
             TextView text = (TextView) root;
-            boolean bold = "sb".equals(text.getTag());
-            text.setTypeface(bold ? semibold(context) : regular(context));
+            boolean strong = "sb".equals(text.getTag());
+            text.setTypeface(strong ? bold(context) : regular(context));
             text.setAllCaps(false);
             text.setIncludeFontPadding(false);
         }

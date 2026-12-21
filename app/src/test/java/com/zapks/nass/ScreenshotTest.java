@@ -1,0 +1,93 @@
+package com.zapks.nass;
+
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.util.DisplayMetrics;
+import android.view.View;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+
+import java.io.File;
+import java.io.FileOutputStream;
+
+/** Renders the real layouts to PNG so the screens can be reviewed without a device. */
+@RunWith(RobolectricTestRunner.class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = 33)
+public class ScreenshotTest {
+
+    private void render(String name) throws Exception {
+        render(name, MainActivity.class);
+    }
+
+    private void render(String name, Class<? extends Activity> screen) throws Exception {
+        Activity activity = Robolectric.buildActivity(screen).setup().get();
+        View root = activity.getWindow().getDecorView();
+        DisplayMetrics dm = activity.getResources().getDisplayMetrics();
+        int width = dm.widthPixels;
+        int height = dm.heightPixels;
+        root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, width, height);
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        root.draw(canvas);
+        File out = new File("/downloads/" + name + ".png");
+        FileOutputStream stream = new FileOutputStream(out);
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream);
+        stream.close();
+        System.out.println("rendered " + out + " " + width + "x" + height);
+    }
+
+    private void scaled(float scale) {
+        Configuration configuration = new Configuration(
+                RuntimeEnvironment.getApplication().getResources().getConfiguration());
+        configuration.fontScale = scale;
+        RuntimeEnvironment.getApplication().getResources().updateConfiguration(configuration, null);
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    public void home320() throws Exception {
+        render("home-320dp");
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-xhdpi")
+    public void home360() throws Exception {
+        render("home-360dp");
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void splash411() throws Exception {
+        render("splash-411dp", SplashActivity.class);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void home411() throws Exception {
+        render("home-411dp");
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-xhdpi")
+    public void home360LargeFont() throws Exception {
+        scaled(1.3f);
+        render("home-360dp-font130");
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-night-xxhdpi")
+    public void home411Dark() throws Exception {
+        render("home-411dp-dark");
+    }
+}

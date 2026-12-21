@@ -1,5 +1,6 @@
 package com.zapks.nass;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -11,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /** Decodes a picked image, honours its EXIF rotation and keeps it within OCR-friendly bounds. */
+@SuppressLint("ExifInterface")
 public final class ImageLoader {
 
     private ImageLoader() {
