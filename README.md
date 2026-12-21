@@ -1,0 +1,142 @@
+# نصّ (Nass)
+
+استخراج النص العربي من الصور على الجهاز نفسه. تطبيق أندرويد أصلي بـ Java و XML، بلا إنترنت وبلا أي صلاحية.
+
+<p align="center">
+  <img src="docs/screens/splash.png" width="30%" alt="شاشة البداية" />
+  <img src="docs/screens/home.png" width="30%" alt="الشاشة الرئيسية" />
+  <img src="docs/screens/result.png" width="30%" alt="النص المستخرج" />
+</p>
+
+> الصور أعلاه معاينات تصميم (مُصيَّرة من التخطيطات نفسها) وليست لقطات من جهاز.
+
+## ما هو
+
+تطبيق يقرأ نصاً عربياً من صورة: تختار الصورة من المعرض، فيستخرجها محرك Tesseract داخل الهاتف، ويُعرض النص في بطاقة قابلة للتحديد مع عدّاد للحروف والكلمات.
+
+لا يوجد خادم، ولا طلب شبكة واحد: التطبيق لا يعلن صلاحية `INTERNET` إطلاقاً، ولا صلاحية قراءة التخزين (اختيار الصورة يمرّ عبر منتقي النظام).
+
+## المرحلة الأولى (المنجزة)
+
+- شاشة بداية بهوية التطبيق، ثم الشاشة الرئيسية.
+- اختيار صورة من المعرض عبر `ACTION_OPEN_DOCUMENT` مع بديل `ACTION_GET_CONTENT`.
+- نسخ `ara.traineddata` من `assets` إلى `getFilesDir()/tessdata` عند أول تشغيل فقط.
+- قراءة الصورة مع تصحيح اتجاه EXIF وتصغيرها إلى 2200 بكسل كحد أقصى.
+- استخراج النص بمحرك Tesseract LSTM بالعربية، ثم تنظيف النص من الأسطر الفارغة المتراكمة.
+- عرض النص في بطاقة قابلة للتحديد (نسخ بتحديد النص) مع عدد الحروف والكلمات.
+- حالات واضحة: تحضير المحرك، جارٍ الاستخراج، لا نص في الصورة، خطأ مع «محاولة أخرى».
+- واجهة عربية RTL، أرقام لاتينية، خط IBM Plex Sans Arabic مضمّن.
+
+## ما لم يُبنَ بعد (المرحلة الثانية)
+
+- الكاميرا (CameraX) والتقاط صورة مباشرة.
+- استقبال صورة عبر «مشاركة» من تطبيق آخر.
+- القص والتدوير قبل الاستخراج.
+- المعالجة المسبقة: تدرج رمادي، رفع التباين، تصحيح الميلان، تكبير الصور الصغيرة.
+- اختيار اللغة: عربي، إنجليزي، أو الاثنان معاً (`ara+eng`).
+- شاشة نتيجة كاملة: تحرير النص، نسخ، مشاركة.
+- سجل النتائج (Room).
+- صفحة تحديث داخل التطبيق تُنزّل وتُثبّت الإصدار الجديد.
+- تضمين `eng.traineddata` (15.4 م.ب) — انظر [docs/MODELS.md](docs/MODELS.md).
+
+## كيف يعمل
+
+1. **أول تشغيل:** `TessDataInstaller` ينسخ النموذج من `assets/tessdata/` إلى `getFilesDir()/tessdata/` ويكتب ملف بصمة صغير، فلا يتكرر النسخ.
+2. **الاختيار:** الصورة تُقرأ عبر `ContentResolver` كـ URI، بلا صلاحيات.
+3. **التحضير:** `ImageLoader` يقرأ الأبعاد أولاً، يختار `inSampleSize` مناسباً، يصحّح اتجاه EXIF، ثم يقصّر الضلع الأطول إلى 2200 بكسل.
+4. **الاستخراج:** `OcrEngine` يهيّئ `TessBaseAPI` بوضع LSTM فقط ونمط تقسيم تلقائي للصفحة، ويمرّر الصورة، ويعيد النص.
+5. **العرض:** `TextNormalizer` ينظّف النص، ثم تُعرض البطاقة مع العدّاد.
+
+كل العمل الثقيل على خيط خلفي واحد، والواجهة تتحدث عبر `Handler` على الخيط الرئيسي.
+
+## البناء
+
+يحتاج: JDK 17، Android SDK (platform 34 و build-tools 34.0.0)، Gradle 8.7.
+
+```bash
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_HOME=/path/to/android-sdk
+./gradlew assembleRelease      # الناتج: app/build/outputs/apk/release/app-release.apk
+./gradlew testReleaseUnitTest  # اختبارات الوحدة
+```
+
+أو باستخدام Gradle المثبّت:
+
+```bash
+gradle assembleRelease
+```
+
+التوقيع يُقرأ من `keystore.properties` (غير مرفوع إلى المستودع):
+
+```
+storeFile=/path/to/release.jks
+storePassword=...
+keyAlias=nass
+keyPassword=...
+```
+
+## الاختبارات
+
+`app/src/test/java/com/zapks/nass/LaunchTest.java` — أربعة اختبارات Robolectric على JVM:
+
+1. شاشة البداية تُبنى بلا انهيار.
+2. الشاشة الرئيسية تُبنى: زر الاختيار موجود، بطاقات الحالة والنتيجة والخطأ مخفية، والتذييل يعرض رقم الإصدار.
+3. نسخ `ara.traineddata` من `assets` إلى مجلد التطبيق يكتمل وحجمه أكبر من ميغابايت.
+4. `TextNormalizer` يقلّم الأسطر ويعدّ الكلمات كما هو مقصود.
+
+**ما لا تغطيه:** نداء Tesseract الأصلي (تهيئة النموذج وقراءة الصورة) لا يعمل إلا على جهاز أندرويد حقيقي، ولم يُختبر على جهاز بعد.
+
+## الحجم
+
+- نسخة الاختبار الحالية: 17.9 م.ب (نموذج عربي فقط، ومكتبات مضغوطة).
+- مع `eng.traineddata` ومكتبات غير مضغوطة: 37.7 م.ب.
+
+## الخصوصية
+
+- لا صلاحية `INTERNET`، ولا صلاحية تخزين.
+- لا صور ولا نصوص تغادر الجهاز.
+- لا تحليلات ولا إعلانات ولا مكتبات تتبّع.
+
+## النماذج والتراخيص
+
+انظر [docs/MODELS.md](docs/MODELS.md): Tesseract4Android (Apache 2.0)، نماذج tessdata_best (Apache 2.0)، وخط IBM Plex Sans Arabic (SIL OFL 1.1).
+
+## التوقيع
+
+كل إصدار يجب أن يُوقَّع بالمفتاح نفسه، وإلا وجب حذف النسخة القديمة قبل التثبيت.
+بصمة الشهادة (SHA-256) للإصدار الأول:
+
+```
+F0:EB:9A:A5:B3:A2:2E:70:50:82:6B:47:19:13:65:C2:48:05:97:E8:4D:D0:91:1C:0F:54:B7:D7:78:5A:92:37
+```
+
+المفتاح نفسه غير مرفوع إلى المستودع.
+
+## الإصدارات
+
+لا يوجد إصدار منشور بعد. أول إصدار يُرفع في Releases بعد اختبار المرحلة الأولى على جهاز.
+
+---
+
+## English
+
+**Nass (نصّ)** is a native Android app that extracts Arabic text from pictures, fully on device.
+
+- Java + XML only (no Kotlin, no Compose, no Flutter), minSdk 24, targetSdk 34.
+- OCR: [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) 4.9.0 (Tesseract 4 LSTM), with `ara.traineddata` from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) bundled in `assets` and copied to `getFilesDir()/tessdata` on first run.
+- **No `INTERNET` permission, no storage permission, no cloud API, no ML Kit, no analytics.**
+- Phase one: splash screen, gallery picker, EXIF-aware decode with a 2200 px cap, Arabic recognition, selectable result card with character and word counts, Arabic RTL UI with Latin digits.
+- Not built yet: camera (CameraX), share-target intake, crop/rotate, preprocessing, language switch, full result screen with copy/share, Room history, in-app updater, `eng.traineddata`.
+
+Build:
+
+```bash
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_HOME=/path/to/android-sdk
+gradle assembleRelease
+gradle testReleaseUnitTest   # Robolectric smoke tests (screens inflate, model installs)
+```
+
+Release signing reads `keystore.properties` (not committed). Keep the same key for every update.
+
+Licence: MIT, copyright ZA ID LH.

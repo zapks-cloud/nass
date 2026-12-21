@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نصّ</string>
+    <string name="splash_tagline">استخراج النص من الصور</string>
+    <string name="splash_note">يعمل بلا إنترنت</string>
+
+    <string name="main_title">نصّ</string>
+    <string name="main_sub">استخراج النص العربي من الصور</string>
+    <string name="chip_offline">بلا إنترنت</string>
+
+    <string name="hero_title">اختر صورة من المعرض</string>
+    <string name="hero_body">تُقرأ الصورة على جهازك فقط، ولا تُرفع إلى أي خادم.</string>
+    <string name="btn_pick">اختيار صورة من المعرض</string>
+
+    <string name="status_preparing">تحضير المحرك…</string>
+    <string name="status_preparing_detail">أول تشغيل فقط: نسخ ملفات اللغة إلى ذاكرة التطبيق.</string>
+    <string name="status_reading">جارٍ استخراج النص…</string>
+    <string name="status_reading_detail">قد يستغرق بضع ثوانٍ حسب حجم الصورة.</string>
+
+    <string name="result_title">النص المستخرج</string>
+    <string name="result_counter">%1$d حرفاً · %2$d كلمة</string>
+    <string name="result_note">حدّد النص لتنسخه. النسخ والمشاركة والسجل في التحديث القادم.</string>
+
+    <string name="error_title">تعذّر إتمام العملية</string>
+    <string name="error_generic">حدث خطأ أثناء استخراج النص.</string>
+    <string name="error_no_text">لم يُعثر على نص واضح في الصورة. جرّب صورة أوضح أو أقرب للورق.</string>
+    <string name="error_decode">تعذّر فتح الصورة. جرّب صورة أخرى.</string>
+    <string name="error_picker">لا يوجد تطبيق لاختيار الصور على هذا الجهاز.</string>
+    <string name="btn_retry">محاولة أخرى</string>
+
+    <string name="privacy_title">خصوصيتك محفوظة</string>
+    <string name="privacy_body">التطبيق لا يطلب صلاحية الإنترنت: لا صور ولا نصوص تغادر جهازك.</string>
+    <string name="footer">نصّ · الإصدار %1$s</string>
+</resources>
