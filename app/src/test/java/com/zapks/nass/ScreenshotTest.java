@@ -105,19 +105,27 @@ public class ScreenshotTest {
     @Test
     public void allScreensAllSizes() throws Exception {
         String[] sizes = {"w320dp-h640dp-xhdpi", "w360dp-h740dp-xhdpi", "w411dp-h867dp-xxhdpi"};
-        for (String qualifiers : sizes) {
-            RuntimeEnvironment.setQualifiers(qualifiers);
-            String tag = qualifiers.substring(0, qualifiers.indexOf('-'));
-            capture("camera", CameraActivity.class, new android.content.Intent(), tag);
-            capture("crop", CropActivity.class, imageIntent(), tag);
-            capture("preprocess", PreprocessActivity.class, imageIntent(), tag);
-            capture("result", ResultActivity.class, textIntent(), tag);
-            capture("history", HistoryActivity.class, new android.content.Intent(), tag);
-            capture("language", LanguageActivity.class, new android.content.Intent(), tag);
-            capture("settings", SettingsActivity.class, new android.content.Intent(), tag);
+        String[] modes = {Appearance.DARK, Appearance.LIGHT};
+        for (String mode : modes) {
+            setAppearance(mode);
+            String modeTag = Appearance.DARK.equals(mode) ? "dark" : "light";
+            for (String qualifiers : sizes) {
+                RuntimeEnvironment.setQualifiers(qualifiers);
+                String tag = qualifiers.substring(0, qualifiers.indexOf('-')) + "-" + modeTag;
+                capture("home", MainActivity.class, new android.content.Intent(), tag);
+                capture("camera", CameraActivity.class, new android.content.Intent(), tag);
+                capture("crop", CropActivity.class, imageIntent(), tag);
+                capture("preprocess", PreprocessActivity.class, imageIntent(), tag);
+                capture("result", ResultActivity.class, textIntent(), tag);
+                capture("history", HistoryActivity.class, new android.content.Intent(), tag);
+                capture("language", LanguageActivity.class, new android.content.Intent(), tag);
+                capture("settings", SettingsActivity.class, new android.content.Intent(), tag);
+            }
         }
+        setAppearance(Appearance.DARK);
         RuntimeEnvironment.setQualifiers("w360dp-h740dp-xhdpi");
         scaled(1.3f);
+        capture("home", MainActivity.class, new android.content.Intent(), "360dp-font130");
         capture("camera", CameraActivity.class, new android.content.Intent(), "360dp-font130");
         capture("crop", CropActivity.class, imageIntent(), "360dp-font130");
         capture("preprocess", PreprocessActivity.class, imageIntent(), "360dp-font130");
@@ -125,15 +133,12 @@ public class ScreenshotTest {
         capture("history", HistoryActivity.class, new android.content.Intent(), "360dp-font130");
         capture("language", LanguageActivity.class, new android.content.Intent(), "360dp-font130");
         capture("settings", SettingsActivity.class, new android.content.Intent(), "360dp-font130");
+    }
 
-        RuntimeEnvironment.setQualifiers("w411dp-h867dp-night-xxhdpi");
-        capture("camera", CameraActivity.class, new android.content.Intent(), "411dp-dark");
-        capture("crop", CropActivity.class, imageIntent(), "411dp-dark");
-        capture("preprocess", PreprocessActivity.class, imageIntent(), "411dp-dark");
-        capture("result", ResultActivity.class, textIntent(), "411dp-dark");
-        capture("history", HistoryActivity.class, new android.content.Intent(), "411dp-dark");
-        capture("language", LanguageActivity.class, new android.content.Intent(), "411dp-dark");
-        capture("settings", SettingsActivity.class, new android.content.Intent(), "411dp-dark");
+    private void setAppearance(String mode) {
+        RuntimeEnvironment.getApplication()
+                .getSharedPreferences(Appearance.PREFS, android.content.Context.MODE_PRIVATE)
+                .edit().putString(Appearance.KEY, mode).commit();
     }
 
     private android.content.Intent imageIntent() throws Exception {

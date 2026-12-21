@@ -5,11 +5,11 @@
     <dimen name="gap_m">12dp</dimen>
     <dimen name="gap_l">16dp</dimen>
     <dimen name="gap_xl">20dp</dimen>
-    <dimen name="radius_card">28dp</dimen>
-    <dimen name="radius_row">20dp</dimen>
+    <dimen name="radius_card">22dp</dimen>
+    <dimen name="radius_row">16dp</dimen>
     <dimen name="radius_thumb">14dp</dimen>
-    <dimen name="radius_pill">28dp</dimen>
-    <dimen name="radius_pill_secondary">25dp</dimen>
+    <dimen name="radius_pill">16dp</dimen>
+    <dimen name="radius_pill_secondary">14dp</dimen>
     <dimen name="button_primary_height">56dp</dimen>
     <dimen name="button_secondary_height">50dp</dimen>
     <dimen name="nav_height">62dp</dimen>

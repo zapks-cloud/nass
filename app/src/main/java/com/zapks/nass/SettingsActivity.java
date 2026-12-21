@@ -14,10 +14,15 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
-/** Settings: language, updating from a file (this app has no network), and what this build is. */
+/** Settings: languages, appearance, updates, and what this build is. */
 public class SettingsActivity extends Activity {
 
     private static final int REQUEST_APK = 4001;
+
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(Appearance.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +46,7 @@ public class SettingsActivity extends Activity {
         findViewById(R.id.settings_update).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pickApk();
+                checkUpdate();
             }
         });
         TextView version = findViewById(R.id.about_version);
@@ -54,6 +59,97 @@ public class SettingsActivity extends Activity {
         } catch (Exception e) {
             version.setText(R.string.app_name);
         }
+    }
+
+    /** Asks GitHub for the newest published release, then offers the download or a local file. */
+    private void checkUpdate() {
+        Toast.makeText(this, R.string.update_checking, Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String tag = null;
+                String apk = null;
+                try {
+                    java.net.HttpURLConnection connection =
+                            (java.net.HttpURLConnection) new java.net.URL(
+                                    "https://api.github.com/repos/zapks-cloud/nass/releases/latest")
+                                    .openConnection();
+                    connection.setConnectTimeout(12_000);
+                    connection.setReadTimeout(12_000);
+                    connection.setRequestProperty("Accept", "application/vnd.github+json");
+                    java.io.InputStream in = connection.getInputStream();
+                    java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                    byte[] chunk = new byte[16 * 1024];
+                    int read;
+                    while ((read = in.read(chunk)) != -1) {
+                        buffer.write(chunk, 0, read);
+                    }
+                    in.close();
+                    connection.disconnect();
+                    org.json.JSONObject json =
+                            new org.json.JSONObject(new String(buffer.toByteArray(), "UTF-8"));
+                    tag = json.optString("tag_name", null);
+                    org.json.JSONArray assets = json.optJSONArray("assets");
+                    if (assets != null) {
+                        for (int i = 0; i < assets.length(); i++) {
+                            org.json.JSONObject asset = assets.getJSONObject(i);
+                            String name = asset.optString("name", "");
+                            if (name.endsWith(".apk")) {
+                                apk = asset.optString("browser_download_url", null);
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception ignored) {
+                    // Offline or GitHub unreachable: the local file route stays available.
+                }
+                final String latest = tag;
+                final String download = apk;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        showUpdate(latest, download);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void showUpdate(String latest, String download) {
+        String mine = "";
+        try {
+            mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+            mine = "";
+        }
+        String message;
+        if (latest == null) {
+            message = getString(R.string.update_offline);
+        } else {
+            String clean = latest.startsWith("v") ? latest.substring(1) : latest;
+            message = clean.equals(mine)
+                    ? getString(R.string.update_latest, mine)
+                    : getString(R.string.update_available, clean, mine);
+        }
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
+        builder.setTitle(R.string.settings_update);
+        builder.setMessage(message + "\n\n" + getString(R.string.update_note));
+        if (download != null) {
+            builder.setPositiveButton(R.string.update_download, new android.content.DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(android.content.DialogInterface dialog, int which) {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(download)));
+                }
+            });
+        }
+        builder.setNeutralButton(R.string.update_from_file, new android.content.DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(android.content.DialogInterface dialog, int which) {
+                pickApk();
+            }
+        });
+        builder.setNegativeButton(R.string.update_close, null);
+        builder.show();
     }
 
     private void pickApk() {

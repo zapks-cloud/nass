@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-/** Shared UI helpers: Tajawal for the whole app, Latin digits everywhere. */
+/** Shared UI helpers: IBM Plex Sans Arabic for the whole app, Latin digits everywhere. */
 public final class Ui {
 
     private static Typeface regular;
@@ -18,7 +18,7 @@ public final class Ui {
     public static Typeface regular(Context context) {
         if (regular == null) {
             regular = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/Tajawal-Regular.ttf");
+                    "fonts/IBMPlexSansArabic-Regular.ttf");
         }
         return regular;
     }
@@ -26,7 +26,7 @@ public final class Ui {
     public static Typeface bold(Context context) {
         if (bold == null) {
             bold = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/Tajawal-Bold.ttf");
+                    "fonts/IBMPlexSansArabic-SemiBold.ttf");
         }
         return bold;
     }
