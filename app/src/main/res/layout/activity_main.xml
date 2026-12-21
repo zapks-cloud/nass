@@ -64,10 +64,20 @@
                         android:textSize="@dimen/text_label" />
                 </LinearLayout>
 
-                <View
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:background="@drawable/bg_nav" />
+                <TextView
+                    android:id="@+id/lang_chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingStart="12dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="7dp"
+                    android:text="@string/lang_ar"
+                    android:textColor="@color/accent"
+                    android:textSize="@dimen/text_label" />
             </LinearLayout>
 
             <LinearLayout
@@ -123,17 +133,16 @@
                 <TextView
                     android:id="@+id/btn_pick"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/button_primary_height"
-                    android:layout_marginTop="@dimen/gap_l"
-                    android:background="@drawable/bg_pill_primary"
+                    android:layout_height="@dimen/button_secondary_height"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/bg_pill_secondary"
                     android:clickable="true"
-                    android:elevation="10dp"
                     android:focusable="true"
                     android:gravity="center"
                     android:tag="sb"
                     android:text="@string/btn_gallery"
-                    android:textColor="@color/on_accent"
-                    android:textSize="15sp" />
+                    android:textColor="@color/accent"
+                    android:textSize="13.5sp" />
             </LinearLayout>
 
             <LinearLayout

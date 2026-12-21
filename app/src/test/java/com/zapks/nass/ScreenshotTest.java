@@ -36,6 +36,71 @@ public class ScreenshotTest {
         renderExisting(name, Robolectric.buildActivity(screen).setup().get(), scrollToEnd);
     }
 
+    private java.io.File sampleImage() throws Exception {
+        java.io.File file = new java.io.File(RuntimeEnvironment.getApplication().getCacheDir(), "sample.jpg");
+        Bitmap bitmap = Bitmap.createBitmap(900, 1200, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.drawColor(0xFFF7F3FF);
+        android.graphics.Paint paint = new android.graphics.Paint();
+        paint.setColor(0xFF1B1B2F);
+        paint.setTextSize(48);
+        canvas.drawText("نصّ — صفحة تجريبية", 60, 200, paint);
+        canvas.drawText("اختبار القص والتدوير", 60, 320, paint);
+        canvas.drawRect(60, 400, 840, 1000, paint);
+        FileOutputStream out = new FileOutputStream(file);
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out);
+        out.close();
+        return file;
+    }
+
+    private Activity start(Class<? extends Activity> screen, android.content.Intent intent) {
+        return Robolectric.buildActivity(screen, intent).setup().get();
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void camera411() throws Exception {
+        renderExisting("camera-411dp", start(CameraActivity.class, new android.content.Intent()), false);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-night-xxhdpi")
+    public void camera411Dark() throws Exception {
+        renderExisting("camera-411dp-dark", start(CameraActivity.class, new android.content.Intent()), false);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void crop411() throws Exception {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(CropActivity.EXTRA_PATH, sampleImage().getAbsolutePath());
+        renderExisting("crop-411dp", start(CropActivity.class, intent), false);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void preprocess411() throws Exception {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(CropActivity.EXTRA_PATH, sampleImage().getAbsolutePath());
+        renderExisting("preprocess-411dp", start(PreprocessActivity.class, intent), false);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-xxhdpi")
+    public void result411() throws Exception {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(ResultActivity.EXTRA_TEXT, "هذا اختبار لاستخراج النص العربي من صورة.\nالتطبيق يعمل بلا إنترنت على الجهاز.\nرقم الطلب: 4821");
+        renderExisting("result-411dp", start(ResultActivity.class, intent), false);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h867dp-night-xxhdpi")
+    public void result411Dark() throws Exception {
+        android.content.Intent intent = new android.content.Intent();
+        intent.putExtra(ResultActivity.EXTRA_TEXT, "هذا اختبار لاستخراج النص العربي من صورة.\nالتطبيق يعمل بلا إنترنت على الجهاز.");
+        renderExisting("result-411dp-dark", start(ResultActivity.class, intent), false);
+    }
+
     private void renderExisting(String name, Activity activity, boolean scrollToEnd) throws Exception {
         View root = activity.getWindow().getDecorView();
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();

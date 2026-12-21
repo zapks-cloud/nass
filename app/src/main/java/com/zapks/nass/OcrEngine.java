@@ -12,6 +12,8 @@ public final class OcrEngine {
 
     /** Arabic only for this first version; the English model is bundled for the language switch. */
     public static final String LANG_ARABIC = "ara";
+    public static final String LANG_ENGLISH = "eng";
+    public static final String LANG_BOTH = "ara+eng";
 
     private OcrEngine() {
     }

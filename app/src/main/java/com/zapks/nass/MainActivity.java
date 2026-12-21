@@ -31,6 +31,8 @@ public class MainActivity extends Activity {
     private static final int THUMB_PX = 160;
     private static final String PREFS = "nass_stats";
     private static final String STATE_RESULT = "state_result";
+    private static final String PREFS_LANG = "lang";
+    public static final String EXTRA_RESULT_TEXT = "result_text";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -76,6 +78,18 @@ public class MainActivity extends Activity {
         statWords = findViewById(R.id.stat_words);
         statNetwork = findViewById(R.id.stat_network);
 
+        cameraButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, CameraActivity.class));
+            }
+        });
+        findViewById(R.id.lang_chip).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                chooseLanguage();
+            }
+        });
         pickButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -98,12 +112,112 @@ public class MainActivity extends Activity {
         }
 
         refreshStats();
+        refreshLanguageChip();
+        handleShare(getIntent());
+        handleResult(getIntent());
         if (savedInstanceState != null) {
             String saved = savedInstanceState.getString(STATE_RESULT);
             if (saved != null && !saved.isEmpty()) {
                 showResult(saved);
             }
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleShare(intent);
+        handleResult(intent);
+    }
+
+    private void handleShare(Intent intent) {
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) {
+            return;
+        }
+        android.net.Uri shared = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (shared == null) {
+            return;
+        }
+        try {
+            File target = new File(getCacheDir(), "shared_" + System.currentTimeMillis() + ".jpg");
+            InputStream in = getContentResolver().openInputStream(shared);
+            java.io.FileOutputStream out = new java.io.FileOutputStream(target);
+            byte[] buffer = new byte[64 * 1024];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            out.close();
+            in.close();
+            Intent crop = new Intent(this, CropActivity.class);
+            crop.putExtra(CropActivity.EXTRA_PATH, target.getAbsolutePath());
+            startActivity(crop);
+        } catch (Exception e) {
+            showError(getString(R.string.error_decode));
+        }
+    }
+
+    private void handleResult(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String text = intent.getStringExtra(EXTRA_RESULT_TEXT);
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        intent.removeExtra(EXTRA_RESULT_TEXT);
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        int words = TextNormalizer.countWords(text);
+        prefs.edit()
+                .putInt("scans", prefs.getInt("scans", 0) + 1)
+                .putInt("words", prefs.getInt("words", 0) + words)
+                .apply();
+        refreshStats();
+        showResult(text);
+    }
+
+    private void refreshLanguageChip() {
+        TextView chip = findViewById(R.id.lang_chip);
+        chip.setText(languageLabel(currentLanguage()));
+    }
+
+    private String languageLabel(String code) {
+        if (OcrEngine.LANG_ENGLISH.equals(code)) {
+            return getString(R.string.lang_en);
+        }
+        if (OcrEngine.LANG_BOTH.equals(code)) {
+            return getString(R.string.lang_both);
+        }
+        return getString(R.string.lang_ar);
+    }
+
+    private void chooseLanguage() {
+        final String[] codes = {OcrEngine.LANG_ARABIC, OcrEngine.LANG_ENGLISH, OcrEngine.LANG_BOTH};
+        String[] labels = {getString(R.string.lang_ar), getString(R.string.lang_en), getString(R.string.lang_both)};
+        String current = currentLanguage();
+        int checked = 0;
+        for (int i = 0; i < codes.length; i++) {
+            if (codes[i].equals(current)) {
+                checked = i;
+            }
+        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.lang_title)
+                .setSingleChoiceItems(labels, checked, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                                .putString(PREFS_LANG, codes[which]).apply();
+                        refreshLanguageChip();
+                        dialog.dismiss();
+                    }
+                })
+                .show();
+    }
+
+    private String currentLanguage() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREFS_LANG, OcrEngine.LANG_ARABIC);
     }
 
     private void refreshStats() {
@@ -175,7 +289,7 @@ public class MainActivity extends Activity {
                     }
                     String raw;
                     try {
-                        raw = OcrEngine.recognize(getFilesDir(), tessdata, bitmap, OcrEngine.LANG_ARABIC);
+                        raw = OcrEngine.recognize(getFilesDir(), tessdata, bitmap, currentLanguage());
                     } finally {
                         bitmap.recycle();
                     }
