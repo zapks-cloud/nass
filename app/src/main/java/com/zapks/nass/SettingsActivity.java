@@ -30,6 +30,7 @@ public class SettingsActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setContentView(R.layout.activity_settings);
         Ui.applyFonts(this, findViewById(android.R.id.content));
+        BottomNav.bind(this, BottomNav.SETTINGS);
 
         findViewById(R.id.settings_back).setOnClickListener(new View.OnClickListener() {
             @Override

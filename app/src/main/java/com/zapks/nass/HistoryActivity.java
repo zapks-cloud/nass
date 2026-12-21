@@ -43,6 +43,7 @@ public class HistoryActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setContentView(R.layout.activity_history);
         Ui.applyFonts(this, findViewById(android.R.id.content));
+        BottomNav.bind(this, BottomNav.HISTORY);
 
         list = findViewById(R.id.history_list);
         empty = findViewById(R.id.history_empty);

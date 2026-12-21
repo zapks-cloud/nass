@@ -44,6 +44,7 @@ public class LanguageActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setContentView(R.layout.activity_language);
         Ui.applyFonts(this, findViewById(android.R.id.content));
+        BottomNav.bind(this, BottomNav.LANGUAGE);
 
         findViewById(R.id.lang_back).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -119,13 +120,39 @@ public class LanguageActivity extends Activity {
     private void paintChoices() {
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         String language = prefs.getString(KEY, "ara");
-        paint(findViewById(R.id.lang_option_ar), "ara".equals(language));
-        paint(findViewById(R.id.lang_option_en), "eng".equals(language));
-        paint(findViewById(R.id.lang_option_both), "ara+eng".equals(language));
+        mark(R.id.lang_option_ar, "ara".equals(language));
+        mark(R.id.lang_option_en, "eng".equals(language));
+        mark(R.id.lang_option_both, "ara+eng".equals(language));
         String mode = Appearance.current(this);
-        paint(findViewById(R.id.appear_dark), Appearance.DARK.equals(mode));
-        paint(findViewById(R.id.appear_light), Appearance.LIGHT.equals(mode));
-        paint(findViewById(R.id.appear_auto), Appearance.AUTO.equals(mode));
+        mark(R.id.appear_dark, Appearance.DARK.equals(mode));
+        mark(R.id.appear_light, Appearance.LIGHT.equals(mode));
+        mark(R.id.appear_auto, Appearance.AUTO.equals(mode));
+    }
+
+    /** Radio mark plus a semibold label for the current choice. */
+    private void mark(int rowId, boolean selected) {
+        View dot = findViewById(rowId == R.id.lang_option_ar ? R.id.lang_option_ar_dot
+                : rowId == R.id.lang_option_en ? R.id.lang_option_en_dot
+                : rowId == R.id.lang_option_both ? R.id.lang_option_both_dot
+                : rowId == R.id.appear_dark ? R.id.appear_dark_dot
+                : rowId == R.id.appear_light ? R.id.appear_light_dot
+                : R.id.appear_auto_dot);
+        if (dot != null) {
+            dot.setBackgroundResource(selected ? R.drawable.bg_radio_on : R.drawable.bg_radio);
+        }
+        View row = findViewById(rowId);
+        if (row instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) row;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child instanceof TextView) {
+                    TextView label = (TextView) child;
+                    label.setTextColor(getResources().getColor(
+                            selected ? R.color.text_primary : R.color.text_secondary));
+                    label.setTypeface(selected ? Ui.bold(this) : Ui.regular(this));
+                }
+            }
+        }
     }
 
     private void paint(TextView view, boolean selected) {

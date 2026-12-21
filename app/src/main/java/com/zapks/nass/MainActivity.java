@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setContentView(R.layout.activity_main);
         Ui.applyFonts(this, findViewById(android.R.id.content));
+        BottomNav.bind(this, BottomNav.HOME);
 
         pickButton = findViewById(R.id.btn_pick);
         cameraButton = findViewById(R.id.btn_camera);

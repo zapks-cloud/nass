@@ -135,6 +135,20 @@ public class ScreenshotTest {
         capture("settings", SettingsActivity.class, new android.content.Intent(), "360dp-font130");
     }
 
+    @org.junit.Test
+    public void navBarRenders() throws Exception {
+        setAppearance(Appearance.DARK);
+        RuntimeEnvironment.setQualifiers("w411dp-h867dp-xxhdpi");
+        capture("nav-home", MainActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("nav-history", HistoryActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("nav-language", LanguageActivity.class, new android.content.Intent(), "411dp-dark");
+        capture("nav-settings", SettingsActivity.class, new android.content.Intent(), "411dp-dark");
+        setAppearance(Appearance.LIGHT);
+        capture("nav-home", MainActivity.class, new android.content.Intent(), "411dp-light");
+        capture("nav-settings", SettingsActivity.class, new android.content.Intent(), "411dp-light");
+        setAppearance(Appearance.DARK);
+    }
+
     private void setAppearance(String mode) {
         RuntimeEnvironment.getApplication()
                 .getSharedPreferences(Appearance.PREFS, android.content.Context.MODE_PRIVATE)

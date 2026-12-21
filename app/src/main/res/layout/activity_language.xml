@@ -46,7 +46,7 @@
         android:layout_marginTop="@dimen/gap_m"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="18dp"
+        android:paddingBottom="12dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -65,43 +65,83 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="6dp">
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
 
-                <TextView
+                <LinearLayout
                     android:id="@+id/lang_option_ar"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/lang_ar"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lang_ar"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/lang_option_ar_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/lang_option_en"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/lang_en"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lang_en"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/lang_option_en_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/lang_option_both"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/lang_both"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lang_both"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/lang_option_both_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -116,43 +156,83 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="6dp">
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
 
-                <TextView
+                <LinearLayout
                     android:id="@+id/appear_dark"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/appear_dark"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/appear_dark"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/appear_dark_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/appear_light"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/appear_light"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/appear_light"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/appear_light_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/appear_auto"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/appear_auto"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_body" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/appear_auto"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <View
+                        android:id="@+id/appear_auto_dot"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_radio" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -180,4 +260,6 @@
                 android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>
