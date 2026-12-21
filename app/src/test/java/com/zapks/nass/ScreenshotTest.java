@@ -25,11 +25,18 @@ import java.io.FileOutputStream;
 public class ScreenshotTest {
 
     private void render(String name) throws Exception {
-        render(name, MainActivity.class);
+        render(name, MainActivity.class, false);
     }
 
     private void render(String name, Class<? extends Activity> screen) throws Exception {
-        Activity activity = Robolectric.buildActivity(screen).setup().get();
+        render(name, screen, false);
+    }
+
+    private void render(String name, Class<? extends Activity> screen, boolean scrollToEnd) throws Exception {
+        renderExisting(name, Robolectric.buildActivity(screen).setup().get(), scrollToEnd);
+    }
+
+    private void renderExisting(String name, Activity activity, boolean scrollToEnd) throws Exception {
         View root = activity.getWindow().getDecorView();
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();
         int width = dm.widthPixels;
@@ -37,6 +44,16 @@ public class ScreenshotTest {
         root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
         root.layout(0, 0, width, height);
+        if (scrollToEnd) {
+            View scroll = activity.findViewById(R.id.main_root);
+            if (scroll instanceof android.widget.ScrollView) {
+                android.widget.ScrollView view = (android.widget.ScrollView) scroll;
+                view.fullScroll(View.FOCUS_DOWN);
+                root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+                root.layout(0, 0, width, height);
+            }
+        }
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         root.draw(canvas);
@@ -58,6 +75,23 @@ public class ScreenshotTest {
     @Config(qualifiers = "w320dp-h640dp-xhdpi")
     public void home320() throws Exception {
         render("home-320dp");
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    public void home320ScrolledToEnd() throws Exception {
+        render("home-320dp-bottom", MainActivity.class, true);
+    }
+
+    /** Layout proof for the stage-three floating nav: the last card must clear it at 320dp. */
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    public void home320WithNavScrolledToEnd() throws Exception {
+        Activity activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+        activity.findViewById(R.id.nav_bar).setVisibility(View.VISIBLE);
+        View scroll = activity.findViewById(R.id.main_root);
+        scroll.setPadding(scroll.getPaddingLeft(), scroll.getPaddingTop(), scroll.getPaddingRight(), 276);
+        renderExisting("home-320dp-with-nav-bottom", activity, true);
     }
 
     @Test

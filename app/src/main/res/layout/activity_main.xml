@@ -13,7 +13,7 @@
         android:paddingStart="@dimen/screen_padding"
         android:paddingTop="20dp"
         android:paddingEnd="@dimen/screen_padding"
-        android:paddingBottom="96dp">
+        android:paddingBottom="@dimen/gap_2xl">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -108,6 +108,21 @@
                 <TextView
                     android:id="@+id/btn_camera"
                     android:layout_width="match_parent"
+                    android:visibility="gone"
+                    android:layout_height="@dimen/button_secondary_height"
+                    android:layout_marginTop="@dimen/gap_l"
+                    android:alpha="0.45"
+                    android:background="@drawable/bg_pill_secondary"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:tag="sb"
+                    android:text="@string/btn_camera"
+                    android:textColor="@color/accent"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/btn_pick"
+                    android:layout_width="match_parent"
                     android:layout_height="@dimen/button_primary_height"
                     android:layout_marginTop="@dimen/gap_l"
                     android:background="@drawable/bg_pill_primary"
@@ -116,23 +131,9 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:tag="sb"
-                    android:text="@string/btn_camera"
+                    android:text="@string/btn_gallery"
                     android:textColor="@color/on_accent"
                     android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/btn_pick"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/button_secondary_height"
-                    android:layout_marginTop="9dp"
-                    android:background="@drawable/bg_pill_secondary"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:tag="sb"
-                    android:text="@string/btn_gallery"
-                    android:textColor="@color/accent"
-                    android:textSize="13.5sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -252,6 +253,7 @@
                     android:id="@+id/link_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:text="@string/section_all"
                     android:textColor="@color/accent"
                     android:textSize="@dimen/text_label" />
@@ -474,6 +476,7 @@
     <LinearLayout
         android:id="@+id/nav_bar"
         android:layout_width="match_parent"
+        android:visibility="gone"
         android:layout_height="@dimen/nav_height"
         android:layout_gravity="bottom"
         android:layout_marginStart="@dimen/screen_padding"
@@ -496,6 +499,7 @@
 
         <TextView
             android:id="@+id/nav_history"
+            android:alpha="0.4"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -506,6 +510,7 @@
 
         <TextView
             android:id="@+id/nav_language"
+            android:alpha="0.4"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -516,6 +521,7 @@
 
         <TextView
             android:id="@+id/nav_settings"
+            android:alpha="0.4"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"

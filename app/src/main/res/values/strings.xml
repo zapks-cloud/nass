@@ -33,6 +33,5 @@
     <string name="error_decode">تعذّر فتح الصورة. جرّب صورة أخرى.</string>
     <string name="error_picker">لا يوجد تطبيق لاختيار الصور على هذا الجهاز.</string>
     <string name="btn_retry">محاولة أخرى</string>
-    <string name="soon">هذه الشاشة قيد البناء.</string>
     <string name="footer">نصّ · الإصدار %1$s · بلا إنترنت</string>
 </resources>

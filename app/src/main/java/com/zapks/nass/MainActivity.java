@@ -13,7 +13,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.io.File;
 import java.io.InputStream;
@@ -83,22 +82,12 @@ public class MainActivity extends Activity {
                 pickImage();
             }
         });
-        cameraButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                comingSoon();
-            }
-        });
         findViewById(R.id.btn_retry).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 pickImage();
             }
         });
-        comingSoonOn(R.id.nav_history);
-        comingSoonOn(R.id.nav_language);
-        comingSoonOn(R.id.nav_settings);
-        comingSoonOn(R.id.link_all);
 
         TextView footer = findViewById(R.id.footer);
         try {
@@ -115,22 +104,6 @@ public class MainActivity extends Activity {
                 showResult(saved);
             }
         }
-    }
-
-    private void comingSoonOn(int id) {
-        View view = findViewById(id);
-        if (view != null) {
-            view.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    comingSoon();
-                }
-            });
-        }
-    }
-
-    private void comingSoon() {
-        Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT).show();
     }
 
     private void refreshStats() {
