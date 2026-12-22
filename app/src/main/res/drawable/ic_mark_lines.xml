@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app mark: the «الأسطر» icon without the plate, for the header and the splash. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M10,16 V10 h6" android:strokeColor="#E9B45B" android:strokeWidth="3" android:strokeLineCap="square" />
+    <path android:pathData="M38,16 V10 h-6" android:strokeColor="#E9B45B" android:strokeWidth="3" android:strokeLineCap="square" />
+    <path android:pathData="M10,32 v6 h6" android:strokeColor="#E9B45B" android:strokeWidth="3" android:strokeLineCap="square" />
+    <path android:pathData="M38,32 v6 h-6" android:strokeColor="#E9B45B" android:strokeWidth="3" android:strokeLineCap="square" />
+    <path android:pathData="M15,20 h18" android:strokeColor="#E9B45B" android:strokeWidth="3.6" android:strokeLineCap="round" />
+    <path android:pathData="M18,26 h12" android:strokeColor="#F3F0E9" android:strokeWidth="3.6" android:strokeLineCap="round" />
+    <path android:pathData="M21,32 h6" android:strokeColor="#F3F0E9" android:strokeWidth="3.6" android:strokeLineCap="round" />
+</vector>

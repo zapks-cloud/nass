@@ -25,6 +25,8 @@ import java.util.concurrent.Executors;
 public class ResultActivity extends Activity {
 
     public static final String EXTRA_TEXT = "text";
+    public static final String EXTRA_DETECTED = "detected";
+    public static final String EXTRA_NOTICE = "notice";
 
     private EditText text;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -47,6 +49,16 @@ public class ResultActivity extends Activity {
             text.setText(incoming);
         }
         TextView counter = findViewById(R.id.result_count);
+        TextView detected = findViewById(R.id.result_detected);
+        if (detected != null) {
+            String label = getIntent().getStringExtra(EXTRA_DETECTED);
+            String notice = getIntent().getStringExtra(EXTRA_NOTICE);
+            if (label != null && !label.isEmpty()) {
+                detected.setText(getString(R.string.result_detected, label)
+                        + (notice == null || notice.isEmpty() ? "" : "\n" + notice));
+                detected.setVisibility(View.VISIBLE);
+            }
+        }
         counter.setText(String.format(Locale.US, "%d", incoming == null ? 0 : incoming.length()));
 
         if (incoming != null && !incoming.isEmpty()) {

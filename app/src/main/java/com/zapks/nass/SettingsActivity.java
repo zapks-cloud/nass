@@ -44,6 +44,23 @@ public class SettingsActivity extends Activity {
                 startActivity(new Intent(SettingsActivity.this, LanguageActivity.class));
             }
         });
+        findViewById(R.id.settings_online).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                new android.app.AlertDialog.Builder(SettingsActivity.this)
+                        .setTitle(R.string.settings_online)
+                        .setMessage(R.string.settings_online_message)
+                        .setPositiveButton(R.string.settings_online_languages,
+                                new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface dialog, int which) {
+                                        startActivity(new Intent(SettingsActivity.this, LanguageActivity.class));
+                                    }
+                                })
+                        .setNegativeButton(R.string.update_close, null)
+                        .show();
+            }
+        });
         findViewById(R.id.settings_update).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

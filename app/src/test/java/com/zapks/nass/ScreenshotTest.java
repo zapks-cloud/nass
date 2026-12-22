@@ -149,6 +149,22 @@ public class ScreenshotTest {
         setAppearance(Appearance.DARK);
     }
 
+    @org.junit.Test
+    public void onlineLabelRender() throws Exception {
+        setAppearance(Appearance.DARK);
+        RuntimeEnvironment.setQualifiers("w411dp-h867dp-xxhdpi");
+        android.content.Intent online = new android.content.Intent();
+        online.putExtra(ResultActivity.EXTRA_TEXT, "نص تجريبي من قراءة أونلاين\nSolar cell article");
+        online.putExtra(ResultActivity.EXTRA_DETECTED,
+                RuntimeEnvironment.getApplication().getString(R.string.result_online_label));
+        online.putExtra(ResultActivity.EXTRA_NOTICE,
+                "This result was produced with the shared 'helloworld' demo key, which is rate limited and for testing only.");
+        capture("result-online", ResultActivity.class, online, "411dp-dark");
+        setAppearance(Appearance.LIGHT);
+        capture("settings-online", SettingsActivity.class, new android.content.Intent(), "411dp-light");
+        setAppearance(Appearance.DARK);
+    }
+
     private void setAppearance(String mode) {
         RuntimeEnvironment.getApplication()
                 .getSharedPreferences(Appearance.PREFS, android.content.Context.MODE_PRIVATE)

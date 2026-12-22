@@ -25,7 +25,7 @@
             android:layout_height="56dp"
             android:layout_gravity="center"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_scan_white" />
+            android:src="@drawable/ic_mark_lines" />
     </FrameLayout>
 
     <TextView

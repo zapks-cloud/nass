@@ -112,4 +112,20 @@
     <string name="update_download">تنزيل</string>
     <string name="update_from_file">تثبيت من ملف</string>
     <string name="update_close">إغلاق</string>
+
+    <string name="online_title">قراءة أونلاين (تجريبي)</string>
+    <string name="online_message">اللغة «%1$s» غير منزّلة على جهازك. الأفضل تنزيلها من شاشة اللغات. وإن أردت، يمكنك قراءة هذه الصورة عبر خدمة OCR.space كخيار تجريبي: ستُرفع الصورة إلى خادمهم الخارجي، بمفتاح تجريبي عام مشترك مخصّص للاختبار عندهم، قد يكون محدوداً أو يتوقف في أي وقت. النتيجة تعتمد على حدودهم، وهذا الخيار ليس بديلاً عن تنزيل اللغة.</string>
+    <string name="online_confirm">ارفع واقرأ</string>
+    <string name="online_download">تنزيل اللغة</string>
+    <string name="online_cancel">إلغاء</string>
+    <string name="online_working">جارٍ رفع الصورة وقراءتها أونلاين…</string>
+    <string name="online_failed">تعذّرت القراءة أونلاين. جرّب تنزيل اللغة من شاشة اللغات.</string>
+    <string name="result_detected">اللغة: %1$s</string>
+    <string name="result_online_label">قراءة أونلاين (تجريبي) — OCR.space</string>
+    <string name="osd_hint">نزّل «كشف الاتجاه» من قائمة اللغات ليُكتشف نص الصورة تلقائياً.</string>
+
+    <string name="settings_online">قراءة أونلاين (تجريبي)</string>
+    <string name="settings_online_sub">خيار تجريبي عبر OCR.space، ليس بديلاً عن تنزيل اللغة</string>
+    <string name="settings_online_message">عند غياب نموذج اللغة، يعرض التطبيق خيار قراءة الصورة عبر خدمة OCR.space الخارجية. تُرفع الصورة إلى خادمهم، بمفتاح تجريبي عام مشترك مخصّص للاختبار عندهم، ومحدود المعدّل وقد يتوقف. لذلك هو خيار تجريبي لكل صورة على حدة، وليس بديلاً عن تنزيل اللغة: المسار الأساسي يبقى القراءة على الجهاز.</string>
+    <string name="settings_online_languages">شاشة اللغات</string>
 </resources>

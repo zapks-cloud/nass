@@ -189,6 +189,11 @@ public class PreprocessActivity extends Activity {
     }
 
     private void extractText() {
+        String primary = language().split("\\+")[0];
+        if (!LanguageStore.installed(this, primary)) {
+            askOnline(primary);
+            return;
+        }
         cancelled = false;
         Ui.show(statusRow);
         extract.setEnabled(false);
@@ -201,8 +206,9 @@ public class PreprocessActivity extends Activity {
             public void run() {
                 try {
                     final File tessdata = TessDataInstaller.ensure(PreprocessActivity.this);
-                    String raw = OcrEngine.recognize(getFilesDir(), tessdata, input, language());
-                    final String text = TextNormalizer.clean(raw);
+                    final AutoLanguage.Result auto =
+                            AutoLanguage.recognize(PreprocessActivity.this, tessdata, input, language());
+                    final String text = TextNormalizer.clean(auto.text);
                     ui.post(new Runnable() {
                         @Override
                         public void run() {
@@ -219,6 +225,7 @@ public class PreprocessActivity extends Activity {
                             }
                             Intent intent = new Intent(PreprocessActivity.this, ResultActivity.class);
                             intent.putExtra(ResultActivity.EXTRA_TEXT, text);
+                            intent.putExtra(ResultActivity.EXTRA_DETECTED, auto.label);
                             startActivity(intent);
                             finish();
                         }
@@ -242,5 +249,77 @@ public class PreprocessActivity extends Activity {
     protected void onDestroy() {
         worker.shutdownNow();
         super.onDestroy();
+    }
+    /** The selected model is not on the device: say plainly what an upload means, then do it. */
+    private void askOnline(final String language) {
+        String name = AutoLanguage.displayName(this, language);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.online_title)
+                .setMessage(getString(R.string.online_message, name))
+                .setPositiveButton(R.string.online_confirm, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        runOnline();
+                    }
+                })
+                .setNeutralButton(R.string.online_download, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        startActivity(new Intent(PreprocessActivity.this, LanguageActivity.class));
+                    }
+                })
+                .setNegativeButton(R.string.online_cancel, null)
+                .show();
+    }
+
+    private void runOnline() {
+        final Bitmap input = working;
+        if (input == null) {
+            return;
+        }
+        Ui.show(statusRow);
+        status.setText(R.string.online_working);
+        extract.setEnabled(false);
+        extract.setAlpha(0.5f);
+        worker.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final OnlineOcr.Result result = OnlineOcr.recognize(input);
+                    final String text = TextNormalizer.clean(result.text);
+                    ui.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Ui.hide(statusRow);
+                            extract.setEnabled(true);
+                            extract.setAlpha(1f);
+                            if (text.isEmpty()) {
+                                Toast.makeText(PreprocessActivity.this, R.string.error_no_text,
+                                        Toast.LENGTH_LONG).show();
+                                return;
+                            }
+                            Intent intent = new Intent(PreprocessActivity.this, ResultActivity.class);
+                            intent.putExtra(ResultActivity.EXTRA_TEXT, text);
+                            intent.putExtra(ResultActivity.EXTRA_DETECTED,
+                                    getString(R.string.result_online_label));
+                            intent.putExtra(ResultActivity.EXTRA_NOTICE, result.notice);
+                            startActivity(intent);
+                            finish();
+                        }
+                    });
+                } catch (final Throwable error) {
+                    ui.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Ui.hide(statusRow);
+                            extract.setEnabled(true);
+                            extract.setAlpha(1f);
+                            Toast.makeText(PreprocessActivity.this, R.string.online_failed,
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        });
     }
 }
